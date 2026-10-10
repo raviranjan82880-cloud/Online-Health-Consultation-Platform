@@ -26,6 +26,6 @@ A Java Web-Based application designed to streamline doctor-patient appointments,
 
 ## 👥 Team Members
 * Aman Kumar
-* Shalin Kumar
+* Shalin Kumar Singh
 * Mohit Kumar
 * Ravi Ranjan
