@@ -1,0 +1,40 @@
+# Maven & Java Build Outputs
+target/
+build/
+out/
+*.class
+*.war
+*.ear
+*.jar
+!src/**/lib/*.jar
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Eclipse
+.classpath
+.project
+.settings/
+.metadata/
+
+# VS Code
+.vscode/
+
+# OS & Temp Files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+*.bak
+*.swp
+*~
+
+# Local Sensitive Config / Environment Overrides
+.env
+.env.local
+*.local.properties
+db.properties
