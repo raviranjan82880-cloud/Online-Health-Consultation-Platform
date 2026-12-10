@@ -1,4 +1,11 @@
 # CareConnect — Online Health Consultation Platform
+![Java](https://img.shields.io/badge/Java-17+-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![Servlets & JSP](https://img.shields.io/badge/Jakarta_Servlets_%26_JSP-007396?style=for-the-badge&logo=java&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+![Apache Tomcat](https://img.shields.io/badge/Apache_Tomcat-F8DC75?style=for-the-badge&logo=apachetomcat&logoColor=black)
+![Maven](https://img.shields.io/badge/Maven-C71A36?style=for-the-badge&logo=apachemaven&logoColor=white)
+
+CareConnect is a role-based online health consultation web application...
 
 A modular, role-based **Online Health Consultation Platform** built with **Java Servlets, JSP, JDBC, MySQL**, and **Bootstrap 5**, packaged as a Maven WAR for **Apache Tomcat 10.1 / 11**.
 
@@ -157,21 +164,62 @@ export HEALTH_DB_PASSWORD="your_mysql_password"
   - JSP pages sanitize dynamic values with an HTML-escape helper (`esc(...)`) to prevent XSS, and servlets follow the **Post-Redirect-Get (PRG)** pattern.
 
 ---
+## Project Design & Architecture
+
+### System Architecture
+
+```mermaid
+flowchart LR
+    UI[Browser & JSP Views<br/>patient_dashboard.jsp<br/>doctor_dashboard.jsp] -->|HTTP Request| S[Apache Tomcat<br/>Java Servlets]
+    S -->|Validation & Session| DAO[JDBC DAO Layer<br/>UserDAO · DoctorDAO<br/>AppointmentDAO · PrescriptionDAO]
+    DAO -->|PreparedStatement| DB[(MySQL Database<br/>health_consultation_db)]
+    DB -->|ResultSet| DAO
+    DAO -->|Domain Models| S
+    S -->|Forward / PRG Redirect| UI
+```
+
+### Database Design (ER Diagram)
+
+```mermaid
+erDiagram
+    USERS ||--o| DOCTORS : "has profile"
+    USERS ||--o{ APPOINTMENTS : "books as patient"
+    DOCTORS ||--o{ APPOINTMENTS : "assigned to"
+    APPOINTMENTS ||--o| PRESCRIPTIONS : "generates"
+
+    USERS {
+        int user_id PK
+        varchar name
+        varchar email UK
+        varchar password
+        varchar role
+    }
+    DOCTORS {
+        int doctor_id PK
+        int user_id FK
+        varchar specialization
+        decimal fees
+    }
+    APPOINTMENTS {
+        int appointment_id PK
+        int patient_id FK
+        int doctor_id FK
+        datetime appointment_date
+        text problem_description
+        varchar status
+    }
+    PRESCRIPTIONS {
+        int prescription_id PK
+        int appointment_id FK
+        text medicines
+        text notes
+    }
+```
 
 ## Team Contributions (4 Members)
-
-> **Action Required Before Submission:** Replace the placeholder names and GitHub handles below with your actual team members' details.
-
 | Member | Role & Focus Area | Key Modules / Contributions |
 |--------|-------------------|-----------------------------|
-| **[Member 1 Name]** (`@handle1`) | **Backend / DAO & Database Design** | Designed `database/schema.sql`, `DBConnection.java`, `UserDAO.java`, `DoctorDAO.java`, `AppointmentDAO.java`, `PrescriptionDAO.java`, and transactional JDBC logic. |
-| **[Member 2 Name]** (`@handle2`) | **Servlets, Authentication & Business Logic** | Implemented `RegisterServlet.java`, `LoginServlet.java`, `BookAppointmentServlet.java`, `UpdateAppointmentServlet.java`, `PrescriptionServlet.java`, role guards, and slot-conflict validation. |
-| **[Member 3 Name]** (`@handle3`) | **Frontend JSP, UI/UX & Responsive Design** | Built `index.jsp`, `register.jsp`, `login.jsp`, `patient_dashboard.jsp`, `doctor_dashboard.jsp`, `css/style.css`, Bootstrap modals, search/specialization filters, and status badges. |
-| **[Member 4 Name]** (`@handle4`) | **Documentation, Presentation & QA Testing** | Created `README.md`, `.gitignore`, Maven/Tomcat verification, end-to-end test cases (booking, symptoms, approvals, prescriptions), and Review 2 presentation slides. |
-
----
-
-## Review 2 Submission Note
-
-- **Submitted Artifacts**: Public/accessible **GitHub Repository Link** + **Presentation File (PPT / PDF)** uploaded via the Review 2 submission form.
-- **Important**: Do **not** submit a `localhost` URL as a live link—the repository includes full SQL setup and WAR deployment instructions so reviewers can inspect the code and run it locally on Apache Tomcat.
+|  **Member 1- Ravi Ranjan** @raviranjan82880-cloud | **Backend / DAO & Database Design** | Designed `database/schema.sql`, `DBConnection.java`, `UserDAO.java`, `DoctorDAO.java`, `AppointmentDAO.java`, `PrescriptionDAO.java`, and transactional JDBC logic. |
+| **Member 2- Mohit Kumar** (`@handle2`) | **Servlets, Authentication & Business Logic** | Implemented `RegisterServlet.java`, `LoginServlet.java`, `BookAppointmentServlet.java`, `UpdateAppointmentServlet.java`, `PrescriptionServlet.java`, role guards, and slot-conflict validation. |
+| **Member 3- Aman Kumar** (`@handle3`) | **Frontend JSP, UI/UX & Responsive Design** | Built `index.jsp`, `register.jsp`, `login.jsp`, `patient_dashboard.jsp`, `doctor_dashboard.jsp`, `css/style.css`, Bootstrap modals, search/specialization filters, and status badges. |
+| **Member 4- Shalin Kumar Singh** (`@handle4`) | **Documentation, Presentation & QA Testing** | Created `README.md`, `.gitignore`, Maven/Tomcat verification, end-to-end test cases (booking, symptoms, approvals, prescriptions), and Review 2 presentation slides. |
